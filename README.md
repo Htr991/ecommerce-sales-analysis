@@ -1,104 +1,90 @@
-E-commerce Business Intelligence Dashboard
+# E-commerce Business Intelligence Dashboard (Power BI)
 
-Project Overview
+Интерактивный дашборд для анализа маркетплейса: продажи, логистика, платежи и отзывы покупателей на одном отчёте из 4 страниц.
 
-This project presents an interactive Power BI dashboard designed to analyze e-commerce business performance across four key areas: sales, logistics, payments, and customer reviews.
-
-The goal is to transform raw business data into meaningful insights and provide a clear overview of operational performance.
-
-Dashboard Pages
-
-1. Sales Analysis
-
-Sales performance overview
-
-Product category analysis
-
-Geographic sales distribution
-
-Sales trends and key performance indicators
-
-2. Logistics Analysis
-
-Delivery performance
-
-Order delivery analysis
-
-Geographic distribution of deliveries
-
-Logistics performance indicators
-
-3. Payments Analysis
-
-Payment method distribution
-
-Payment performance analysis
-
-Payment trends and key metrics
-
-4. Customer Reviews Analysis
-
-Customer review analysis
-
-Review score distribution
-
-Customer satisfaction indicators
-
-Tools & Technologies
-
-Power BI Desktop — data visualization and dashboard development
-
-Power Query — data preparation and transformation (if used)
-
-DAX — measures and calculations (if used)
-
-Project Structure
-
-ecommerce-business-intelligence/
-│
-├── dashboard/
-│   └── ecommerce_dashboard.pbix
-│
-├── images/
-│   ├── sales.png
-│   ├── logistics.png
-│   ├── payments.png
-│   └── reviews.png
-│
-├── data/
-│
-└── README.md
-
-## Dashboard Preview
-
-### Sales Analysis
 ![Sales Dashboard](images/sales.png)
 
-### Payments Analysis
-![Payments Dashboard](images/payments.png)
+## Бизнес-задача
 
-### Logistics Analysis
-![Logistics Dashboard](images/logistics.png)
+Руководителю e-commerce-компании нужно быстро отвечать на вопросы:
+- растут ли продажи и какие категории дают основную выручку;
+- насколько надёжна доставка и сколько заказов не доходит до покупателя;
+- какими способами платят клиенты;
+- довольны ли покупатели и какие категории получают худшие оценки.
 
-### Reviews Analysis
-![Reviews Dashboard](images/reviews.png)
+Дашборд собирает ответы в одном месте. Фильтры по периоду и категории работают на всех страницах.
 
-Business Value
+## Данные
 
-This dashboard helps stakeholders:
+- Источник: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
+- Период: октябрь 2016 – август 2018
+- Объём: ~99 тыс. заказов с отзывами
+- Таблицы: заказы, товары, платежи, отзывы, доставка, клиенты 
 
-Monitor business performance.
+## Ключевые результаты
 
-Identify sales patterns.
+| Область | Результат |
+|---|---|
+| Продажи | Выручка 15,42 млн. Рост за 2 года в ~3,5 раза, пик в конце 2017 – 2018 |
+| Заказы | 97% заказов успешно доставлены, остальные отменены или недоступны |
+| Логистика | 90% поставок в срок, среднее время доставки 12 дней |
+| Платежи | 78% платежей совершается кредитными картами, 18% приходится на boleto |
+| Отзывы | Средний рейтинг 4,09 из 5, 58% оценок – «5», 12% – «1» |
 
-Evaluate logistics operations.
+## Рекомендации бизнесу
 
-Understand payment behavior.
+1. Сократить потери заказов до доставки. Отменённые и «недоступные» заказы – это около 270 тыс. выручки (~1,7% от общей). Часть заказов отменяется, потому что товара нет в наличии. Действие: синхронизировать остатки с продавцами, учитывать долю отмен в рейтинге продавцов и временно скрывать товары без остатка. Метрика: доля отменённых и недоступных заказов.
 
-Analyze customer satisfaction.
+2. Повысить долю доставок в срок с 90% до 95%. Каждый десятый заказ приходит с опозданием, при среднем сроке доставки 12 дней. Действие: найти регионы и категории с самой долгой доставкой, ввести требования к срокам для продавцов и перевозчиков, показывать покупателю реалистичную дату доставки. Метрика: доля поставок в срок и средний срок доставки по регионам.
 
-Author
+3. Работать с низкими оценками через логистику и качество. 12% оценок – «1», а средний рейтинг 4,09. Скорее всего, значительная часть плохих отзывов связана с опозданиями и проблемами у отдельных продавцов (гипотеза, нужно проверить на данных). Действие: сравнить оценки заказов, доставленных в срок и с опозданием; для категорий с самым низким рейтингом провести аудит продавцов и описаний товаров. Метрика: средний рейтинг и доля оценок «1» в худших категориях.
 
-Data Analytics Portfolio Project
+4. Искать рост в удержании клиентов, а не только в охвате. Выручка выросла в ~3,5 раза за 2 года, но после пика в ноябре 2017 держится примерно на одном уровне. Рост за счёт новых клиентов замедлился. Действие: запустить программы для повторных покупок (купоны, рассылки после доставки), развивать ассортимент в топ-категориях: health_beauty, watches_gifts, bed_bath_table. Метрика: доля повторных покупателей и выручка на клиента.
 
-Developed using Microsoft Power BI.
+5. Подготовиться к сезонным пикам. Ноябрь 2017 – месяц рекордной выручки, после него идёт временное снижение. Пик нагружает склады и доставку, а значит, влияет на сроки и отзывы. Действие: заранее увеличивать запасы и мощности логистики перед ноябрьскими распродажами, ограничивать обещанные сроки доставки в пик. Метрика: доля поставок в срок и рейтинг в ноябре.
+
+6. Снизить влияние boleto на отмены. 78% платежей приходится на кредитные карты, 18% – на boleto (платёж по банковскому счёту, оплата идёт с задержкой). Действие: сравнить долю отмен у boleto и карт; если у boleto она выше, отправлять напоминания об оплате и поощрять оплату картой (скидка, рассрочка). Метрика: доля отмен по способам оплаты.
+
+## Страницы дашборда
+
+**1. Продажи.** Выручка, средний чек, динамика по месяцам, воронка статусов заказов, топ-5 категорий.
+
+![Sales](images/sales.png)
+
+**2. Логистика.** Доля поставок в срок, среднее время доставки, стоимость перевозки, доставки по регионам.
+
+![Logistics](images/logistics.png)
+
+**3. Платежи.** Сумма платежей, рост к прошлому году, структура способов оплаты.
+
+![Payments](images/payments.png)
+
+**4. Отзывы.** Средний рейтинг, распределение оценок, динамика положительных и отрицательных отзывов, рейтинг по категориям.
+
+![Reviews](images/reviews.png)
+
+## Инструменты
+
+- **Power BI Desktop** – визуализация и сборка отчёта
+- **Power Query** – очистка и объединение таблиц
+- **DAX** – меры: выручка, средний чек, доля доставок в срок, прирост к прошлому году, доля положительных отзывов <!-- TODO: проверь и поправь список -->
+
+## Структура репозитория
+
+```
+ecommerce-sales-analysis/
+├── dashboard/
+│   └── ecommerce_dashboard.pbix
+├── images/            # скриншоты страниц дашборда
+└── README.md
+```
+
+## Как открыть
+
+1. Скачай `dashboard/ecommerce_dashboard.pbix`.
+2. Открой в Power BI Desktop 
+3. Используй фильтры «Период продаж» и «Категория товаров» и кнопки навигации сверху.
+
+## Автор
+
+Тимур – Telegram: @Ttims
