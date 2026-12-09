@@ -69,19 +69,19 @@ ecommerce-business-intelligence/
 │
 └── README.md
 
-Dashboard Preview
+## Dashboard Preview
 
-Screenshots of all four dashboard pages will be added here.
+### Sales Analysis
+![Sales Dashboard](images/sales.png)
 
-Key Business Questions
+### Payments Analysis
+![Payments Dashboard](images/payments.png)
 
-How are sales performing across product categories and locations?
+### Logistics Analysis
+![Logistics Dashboard](images/logistics.png)
 
-How efficient is the delivery process?
-
-Which payment methods are most commonly used?
-
-What does customer feedback reveal about satisfaction?
+### Reviews Analysis
+![Reviews Dashboard](images/reviews.png)
 
 Business Value
 
